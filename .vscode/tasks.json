@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build IT Helpdesk Manager",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-std=c99",
+        "-Wall",
+        "-Wextra",
+        "-pedantic",
+        "${workspaceFolder}/IT_Helpdesk_Manager/main.c",
+        "${workspaceFolder}/IT_Helpdesk_Manager/users.c",
+        "${workspaceFolder}/IT_Helpdesk_Manager/equipments.c",
+        "${workspaceFolder}/IT_Helpdesk_Manager/tickets.c",
+        "${workspaceFolder}/IT_Helpdesk_Manager/data_files.c",
+        "${workspaceFolder}/IT_Helpdesk_Manager/input.c",
+        "-o",
+        "${workspaceFolder}/IT_Helpdesk_Manager/helpdesk.exe"
+      ],
+      "problemMatcher": "$gcc",
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

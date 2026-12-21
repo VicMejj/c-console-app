@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="IT_Helpdesk_Manager" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc-msys2-mingw64" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/IT_Helpdesk_Manager" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc-msys2-mingw64" />
+				<Option working_dir="$(PROJECT_DIR)" />
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/IT_Helpdesk_Manager" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc-msys2-mingw64" />
+				<Option working_dir="$(PROJECT_DIR)" />
+			</Target>
+		</Build>
+		<Unit filename="main.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="users.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="users.h" />
+		<Unit filename="input.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="input.h" />
+		<Unit filename="data_files.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="data_files.h" />
+		<Unit filename="equipments.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="equipments.h" />
+		<Unit filename="tickets.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="tickets.h" />
+		<Unit filename="structures.h" />
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>

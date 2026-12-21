@@ -1,0 +1,17 @@
+# Compiled C binaries and object files
+*.exe
+*.o
+*.obj
+*.a
+*.dll
+*.so
+
+# IDE build artifacts
+IT_Helpdesk_Manager/bin/
+IT_Helpdesk_Manager/obj/
+IT_Helpdesk_Manager/*.layout
+
+# Runtime data may contain real contact details or incident descriptions
+IT_Helpdesk_Manager/users.txt
+IT_Helpdesk_Manager/equipments.txt
+IT_Helpdesk_Manager/tickets.txt
