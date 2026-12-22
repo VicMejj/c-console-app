@@ -15,7 +15,7 @@ A C console application for managing helpdesk users, IT equipment, and support t
 From the `IT_Helpdesk_Manager` directory, compile with GCC:
 
 ```sh
-gcc -std=c99 -Wall -Wextra -Wpedantic main.c users.c equipments.c tickets.c data_files.c input.c -o helpdesk
+gcc -std=c99 -Wall -Wextra -Wpedantic main.c users.c equipments.c tickets.c data_files.c input.c ui.c -o helpdesk
 ```
 
 Run `./helpdesk` on Linux or `helpdesk.exe` on Windows. The root VS Code workspace also has a build task and launch configuration.

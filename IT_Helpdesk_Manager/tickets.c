@@ -8,6 +8,7 @@
 #include "equipments.h"
 #include "input.h"
 #include "data_files.h"
+#include "ui.h"
 
 static TicketNode *ticketHead = NULL;
 
@@ -248,8 +249,8 @@ static void addTicket(void)
     if (!saveTickets()) {
         *tail = NULL;
         free(node);
-        puts("Ticket was not added because it could not be saved.");
-    } else printf("Ticket saved with ID %d (status: Pending).\n", value.id);
+        uiPrint(UI_COLOR_RED, "Ticket was not added because it could not be saved.\n");
+    } else uiPrint(UI_COLOR_GREEN, "Ticket saved with ID %d (status: Pending).\n", value.id);
 }
 
 static void modifyTicket(void)
@@ -261,8 +262,8 @@ static void modifyTicket(void)
     before = node->data;
     puts("Enter the updated ticket details:");
     fillTicket(&node->data, 0);
-    if (!saveTickets()) { node->data = before; puts("Save failed; previous ticket restored."); }
-    else puts("Ticket updated.");
+    if (!saveTickets()) { node->data = before; uiPrint(UI_COLOR_RED, "Save failed; previous ticket restored.\n"); }
+    else uiPrint(UI_COLOR_GREEN, "Ticket updated.\n");
 }
 
 static void deleteTicket(void)
@@ -277,8 +278,8 @@ static void deleteTicket(void)
         if (!saveTickets()) {
             deleted->next = *link;
             *link = deleted;
-            puts("Save failed; ticket restored.");
-        } else { free(deleted); puts("Ticket deleted."); }
+            uiPrint(UI_COLOR_RED, "Save failed; ticket restored.\n");
+        } else { free(deleted); uiPrint(UI_COLOR_GREEN, "Ticket deleted.\n"); }
     }
 }
 
@@ -315,9 +316,9 @@ void ticketsMenu(void)
 {
     int choice;
     do {
-        puts("\n============== TICKET MANAGEMENT ==============");
-        puts("1. Create ticket\n2. List all tickets\n3. Search by ID\n4. Modify ticket\n5. Delete ticket");
-        puts("6. Filter by user\n7. Filter by equipment\n8. Filter by priority\n9. Filter by status\n0. Back");
+        uiPrint(UI_COLOR_CYAN, "\n============== TICKET MANAGEMENT ==============\n");
+        uiPrint(UI_COLOR_GREEN, "1. Create ticket\n2. List all tickets\n3. Search by ID\n4. Modify ticket\n5. Delete ticket\n6. Filter by user\n7. Filter by equipment\n8. Filter by priority\n9. Filter by status\n");
+        uiPrint(UI_COLOR_YELLOW, "0. Back\n");
         choice = readInt("Choice: ");
         switch (choice) {
             case 1: addTicket(); break;
@@ -330,7 +331,7 @@ void ticketsMenu(void)
             case 8: filterTickets(3); break;
             case 9: filterTickets(4); break;
             case 0: break;
-            default: puts("Invalid choice.");
+            default: uiPrint(UI_COLOR_RED, "Invalid choice.\n");
         }
     } while (choice != 0);
 }
@@ -349,7 +350,7 @@ void statisticsMenu(void)
         else if (node->data.priority == MEDIUM) medium++;
         else if (node->data.priority == HIGH) high++;
     }
-    puts("\n========== HELP DESK STATISTICS ==========");
+    uiPrint(UI_COLOR_CYAN, "\n========== HELP DESK STATISTICS ==========\n");
     printf("Registered users:       %d\n", userCount);
     printf("Total tickets:          %d\n", total);
     printf("Pending tickets:        %d\n", pending);

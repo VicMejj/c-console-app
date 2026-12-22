@@ -10,6 +10,7 @@
 IT_Helpdesk_Manager/bin/
 IT_Helpdesk_Manager/obj/
 IT_Helpdesk_Manager/*.layout
+IT_Helpdesk_Manager/*.depend
 
 # Runtime data may contain real contact details or incident descriptions
 IT_Helpdesk_Manager/users.txt

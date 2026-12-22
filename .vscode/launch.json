@@ -10,7 +10,7 @@
       "stopAtEntry": false,
       "externalConsole": true,
       "cwd": "${workspaceFolder}/IT_Helpdesk_Manager",
-      "program": "${workspaceFolder}/IT_Helpdesk_Manager/helpdesk.exe",
+      "program": "${workspaceFolder}/IT_Helpdesk_Manager/helpdesk_colored.exe",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

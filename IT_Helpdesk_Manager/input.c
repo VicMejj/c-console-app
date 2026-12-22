@@ -7,6 +7,7 @@
 #include <limits.h>
 
 #include "input.h"
+#include "ui.h"
 
 void readLine(const char *prompt, char *buffer, size_t size)
 {
@@ -15,7 +16,7 @@ void readLine(const char *prompt, char *buffer, size_t size)
     if (size == 0)
         return;
 
-    printf("%s", prompt);
+    uiPrint(UI_COLOR_BLUE, "%s", prompt);
 
     if (fgets(buffer, (int)size, stdin) == NULL) {
         buffer[0] = '\0';
@@ -65,6 +66,6 @@ int readInt(const char *prompt)
             return (int)value;
         }
 
-        printf("Invalid input! Please enter a valid number.\n");
+        uiPrint(UI_COLOR_RED, "Invalid input! Please enter a valid number.\n");
     }
 }

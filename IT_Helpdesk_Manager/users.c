@@ -7,6 +7,7 @@
 #include "input.h"
 #include "tickets.h"
 #include "data_files.h"
+#include "ui.h"
 
 // Find a user by ID.
 // Returns the array index if found, otherwise -1.
@@ -174,11 +175,11 @@ void addUser(void)
     userCount++;
 
     if (saveUsers()) {
-        printf("\nUser successfully added and saved!\n");
+        uiPrint(UI_COLOR_GREEN, "\nUser successfully added and saved!\n");
     }
     else {
         userCount--;
-        printf("\nUser was not added because saving failed.\n");
+        uiPrint(UI_COLOR_RED, "\nUser was not added because saving failed.\n");
         return;
     }
 
@@ -279,11 +280,11 @@ void modifyUser(void)
     );
 
     if (saveUsers()) {
-        printf("\nUser successfully updated and saved!\n");
+        uiPrint(UI_COLOR_GREEN, "\nUser successfully updated and saved!\n");
     }
     else {
         users[index] = previous;
-        printf("\nUpdate was not applied because saving failed.\n");
+        uiPrint(UI_COLOR_RED, "\nUpdate was not applied because saving failed.\n");
     }
 }
 
@@ -334,13 +335,13 @@ void deleteUser(void)
     userCount--;
 
     if (saveUsers()) {
-        printf("\nUser successfully deleted and changes saved!\n");
+        uiPrint(UI_COLOR_GREEN, "\nUser successfully deleted and changes saved!\n");
     }
     else {
         for (i = userCount; i > index; i--) users[i] = users[i - 1];
         users[index] = deleted;
         userCount++;
-        printf("\nUser was not deleted because saving failed.\n");
+        uiPrint(UI_COLOR_RED, "\nUser was not deleted because saving failed.\n");
     }
 }
 
@@ -350,20 +351,10 @@ void usersMenu(void)
     int choice;
 
     do {
-
-        printf("\n");
-        printf("====================================\n");
-        printf("          USER MANAGEMENT\n");
-        printf("====================================\n");
-
-        printf("1. Add User\n");
-        printf("2. Display All Users\n");
-        printf("3. Search User\n");
-        printf("4. Modify User\n");
-        printf("5. Delete User\n");
-        printf("0. Back to Main Menu\n");
-
-        printf("====================================\n");
+        uiPrint(UI_COLOR_CYAN, "\n====================================\n          USER MANAGEMENT\n====================================\n");
+        uiPrint(UI_COLOR_GREEN, "1. Add User\n2. Display All Users\n3. Search User\n4. Modify User\n5. Delete User\n");
+        uiPrint(UI_COLOR_YELLOW, "0. Back to Main Menu\n");
+        uiPrint(UI_COLOR_CYAN, "====================================\n");
 
         choice = readInt("Enter your choice: ");
 
@@ -394,7 +385,7 @@ void usersMenu(void)
                 break;
 
             default:
-                printf("\nInvalid choice! Try again.\n");
+                uiPrint(UI_COLOR_RED, "\nInvalid choice! Try again.\n");
         }
 
     } while (choice != 0);

@@ -18,7 +18,7 @@ A console application for managing helpdesk users, IT equipment, and support tic
 With GCC, from this directory:
 
 ```sh
-gcc -std=c99 -Wall -Wextra -Wpedantic main.c users.c equipments.c tickets.c data_files.c input.c -o helpdesk
+gcc -std=c99 -Wall -Wextra -Wpedantic main.c users.c equipments.c tickets.c data_files.c input.c ui.c -o helpdesk
 ./helpdesk
 ```
 

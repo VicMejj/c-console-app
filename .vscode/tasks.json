@@ -16,8 +16,9 @@
         "${workspaceFolder}/IT_Helpdesk_Manager/tickets.c",
         "${workspaceFolder}/IT_Helpdesk_Manager/data_files.c",
         "${workspaceFolder}/IT_Helpdesk_Manager/input.c",
+        "${workspaceFolder}/IT_Helpdesk_Manager/ui.c",
         "-o",
-        "${workspaceFolder}/IT_Helpdesk_Manager/helpdesk.exe"
+        "${workspaceFolder}/IT_Helpdesk_Manager/helpdesk_colored.exe"
       ],
       "problemMatcher": "$gcc",
       "group": { "kind": "build", "isDefault": true }

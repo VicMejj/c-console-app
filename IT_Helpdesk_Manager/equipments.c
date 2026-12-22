@@ -7,6 +7,7 @@
 #include "tickets.h"
 #include "input.h"
 #include "data_files.h"
+#include "ui.h"
 
 static EquipmentNode *equipmentHead = NULL;
 
@@ -162,10 +163,10 @@ static void addEquipment(void)
     if (!saveEquipments()) {
         *tail = NULL;
         free(node);
-        puts("Equipment was not added because it could not be saved.");
+        uiPrint(UI_COLOR_RED, "Equipment was not added because it could not be saved.\n");
         return;
     }
-    printf("Equipment saved with ID %d.\n", node->data.id);
+    uiPrint(UI_COLOR_GREEN, "Equipment saved with ID %d.\n", node->data.id);
 }
 
 static void modifyEquipment(void)
@@ -179,8 +180,8 @@ static void modifyEquipment(void)
     readRequired("New type: ", node->data.type, sizeof(node->data.type));
     readRequired("New brand: ", node->data.brand, sizeof(node->data.brand));
     readRequired("New serial number: ", node->data.serialNumber, sizeof(node->data.serialNumber));
-    if (!saveEquipments()) { node->data = previous; puts("Save failed; previous values restored."); }
-    else puts("Equipment updated.");
+    if (!saveEquipments()) { node->data = previous; uiPrint(UI_COLOR_RED, "Save failed; previous values restored.\n"); }
+    else uiPrint(UI_COLOR_GREEN, "Equipment updated.\n");
 }
 
 static void deleteEquipment(void)
@@ -196,10 +197,10 @@ static void deleteEquipment(void)
         if (!saveEquipments()) {
             deleted->next = *link;
             *link = deleted;
-            puts("Save failed; equipment restored.");
+            uiPrint(UI_COLOR_RED, "Save failed; equipment restored.\n");
         } else {
             free(deleted);
-            puts("Equipment deleted.");
+            uiPrint(UI_COLOR_GREEN, "Equipment deleted.\n");
         }
     }
 }
@@ -216,8 +217,9 @@ void equipmentMenu(void)
 {
     int choice;
     do {
-        puts("\n========== EQUIPMENT MANAGEMENT ==========");
-        puts("1. Add equipment\n2. List equipment\n3. Search by ID\n4. Modify equipment\n5. Delete equipment\n0. Back");
+        uiPrint(UI_COLOR_CYAN, "\n========== EQUIPMENT MANAGEMENT ==========\n");
+        uiPrint(UI_COLOR_GREEN, "1. Add equipment\n2. List equipment\n3. Search by ID\n4. Modify equipment\n5. Delete equipment\n");
+        uiPrint(UI_COLOR_YELLOW, "0. Back\n");
         choice = readInt("Choice: ");
         switch (choice) {
             case 1: addEquipment(); break;
@@ -226,7 +228,7 @@ void equipmentMenu(void)
             case 4: modifyEquipment(); break;
             case 5: deleteEquipment(); break;
             case 0: break;
-            default: puts("Invalid choice.");
+            default: uiPrint(UI_COLOR_RED, "Invalid choice.\n");
         }
     } while (choice != 0);
 }

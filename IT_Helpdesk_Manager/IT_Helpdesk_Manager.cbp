@@ -32,6 +32,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="input.h" />
+		<Unit filename="ui.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="ui.h" />
 		<Unit filename="data_files.c">
 			<Option compilerVar="CC" />
 		</Unit>
